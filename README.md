@@ -2,16 +2,20 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> 北京理工大学（BIT）校园 Web 体验增强脚本集合。
-> Quality-of-life userscripts for BIT campus web services.
+> 北京理工大学（BIT）校园体验增强工具集合。
+> Quality-of-life tools for BIT campus services.
 
 目前包含：
 
 - **延河课堂 · 课程列表显示过滤** —— 隐藏「大学物理实验」系列课程与任务数为 0 的课程。
-
-![课程列表过滤开关](docs/screenshot.png)
+- **校园支付码（Android App）** —— 把「钉钉 → 我的北理 → 一卡通 → 支付码」压成桌面一键，并自动处理登录态过期。
 
 ## 延河课堂 · 课程列表显示过滤
+
+<details>
+<summary>点击展开</summary>
+
+![课程列表过滤开关](docs/screenshot.png)
 
 ### 背景
 
@@ -67,18 +71,52 @@
 - 开关状态只保存在本机 `localStorage`。
 - 无遥测、无外部网络请求。
 
-### 贡献
+</details>
+
+## 校园支付码（Android App）
+
+<details>
+<summary>点击展开</summary>
+
+### 背景
+
+一卡通的动态付款码藏在「钉钉 → 我的北理 → 一卡通 → 支付码」里，要点五下。钉钉自带的「添加到桌面」快捷方式不能重命名，而且一段时间不用后会掉登录态，直接打开变成 404。
+
+### 功能
+
+- 桌面一个「校园支付码」图标，点一下直达动态付款码。
+- 自动处理登录态过期：距上次启动超过 20 分钟时，先打开平台首页刷新登录态，再进付款码页（服务端会话空闲 30 分钟过期）。
+- 深链在钉钉 WebView 内打开；不读取、不保存任何 Cookie。
+
+### 安装与构建
+
+- 手机允许安装未知来源应用；构建后安装 `bitpaycode/out/BitPayCode.apk`。
+- openid 需要各自填写；构建与配置步骤见 [`bitpaycode/README.md`](bitpaycode/README.md)。
+
+### 隐私
+
+- 只与 `dkykt.info.bit.edu.cn` 和本机钉钉容器交互。
+- openid 只写入本地 `local.properties`，不进仓库。
+- 无服务端、无遥测。
+
+### 说明
+
+只把已存在的钉钉 H5 页面用深链打开，不修改学校服务端，也不绕过认证。
+
+</details>
+
+## 贡献
 
 欢迎提交 Issue / PR。请保持脚本无外部依赖、无遥测，并在真实环境中验证后提交。
 
-### AI 使用声明
+## AI 使用声明
 
-本项目的代码、调试与文档由 AI 编程助手 **Claude Code（Anthropic Claude）** 辅助完成，维护者负责在真实登录环境中验证、审查与发布。AI 助手仅在维护者提供的已登录浏览器会话中检查页面结构、执行功能测试，未导出、记录或上传任何账号密码、Cookie 或个人信息。AI 生成内容可能存在错误，使用前请自行审阅。
+本项目的代码、调试与文档由 AI 编程助手 **Claude Code（Anthropic Claude）** 辅助完成，维护者负责在真实登录环境中验证、审查与发布。AI 生成内容可能存在错误，使用前请自行审阅。
 
-### 作者
+## 作者
 
 [@SXCCCCCCCC](https://github.com/SXCCCCCCCC)
 
-### License
+## License
 
 [MIT](LICENSE)

@@ -1,0 +1,6 @@
+# 在钉钉中打开「校园移动服务平台」的支付码页，点右上角「… → 复制链接」，
+# 从链接里取出 openid= 后面那串，填到下面，并把本文件改名为 local.properties
+openid=YOUR_OPENID_HERE
+
+# Android SDK 路径（可选；不填则读环境变量 ANDROID_HOME / ANDROID_SDK_ROOT）
+# sdk.dir=C:\Users\you\AppData\Local\Android\Sdk

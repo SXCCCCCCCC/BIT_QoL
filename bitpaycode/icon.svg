@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <defs>
+    <clipPath id="card-clip">
+      <rect x="27" y="36.5" width="54" height="35" rx="6"/>
+    </clipPath>
+  </defs>
+  <rect width="108" height="108" fill="#0B372B"/>
+  <circle cx="82" cy="24" r="46" fill="#134C39"/>
+  <circle cx="16" cy="96" r="34" fill="#07291F"/>
+  <g transform="rotate(-12 54 54)">
+    <rect x="27" y="40.5" width="54" height="35" rx="6" fill="#04221A" opacity="0.55"/>
+    <rect x="27" y="36.5" width="54" height="35" rx="6" fill="#F7F0E2"/>
+    <g clip-path="url(#card-clip)">
+      <path d="M72 33 L86 33 L62 75 L48 75 Z" fill="#7FE0BD" opacity="0.42"/>
+      <path d="M72 33 L74.6 33 L50.6 75 L48 75 Z" fill="#D2F8E9" opacity="0.85"/>
+      <g fill="#0B352A">
+        <rect x="32" y="55.5" width="4.2" height="12" rx="1.1"/>
+        <rect x="38.7" y="55.5" width="4.2" height="12" rx="1.1"/>
+        <rect x="45.4" y="55.5" width="4.2" height="12" rx="1.1"/>
+        <rect x="52.1" y="55.5" width="4.2" height="12" rx="1.1"/>
+      </g>
+      <rect x="32" y="42.5" width="11" height="8" rx="2.2" fill="#E7B449"/>
+      <!-- 芯片刻线：11 宽，两条 1.6 宽刻线，三段各 2.6，关于芯片中心 x=37.5 对称 -->
+      <path d="M35.4 42.5 V50.5 M39.6 42.5 V50.5" stroke="#B07B26" stroke-width="1.6"/>
+    </g>
+  </g>
+</svg>

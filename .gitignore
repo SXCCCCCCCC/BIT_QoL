@@ -1,3 +1,13 @@
 Thumbs.db
 .DS_Store
 *.zip
+
+# bitpaycode
+bitpaycode/app/local.properties
+bitpaycode/build/
+bitpaycode/out/
+bitpaycode/icons/
+
+# Python 缓存
+__pycache__/
+*.pyc
