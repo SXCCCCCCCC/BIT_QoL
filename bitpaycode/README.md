@@ -7,7 +7,7 @@
 - 真实页面：`https://dkykt.info.bit.edu.cn/virtualcard/openVirtualcard?openid=...&displayflag=1&id=1`
 - 该页面的鉴权依赖钉钉 WebView 里的会话，普通浏览器（Edge/Chrome）直接打开会 302 到「资源受限，页面丢失」。
 - **会话会过期**：直接打开付款码页在过期后会 404。可靠路径是先打开平台首页 `home/openHomePage` 获取登录态，再打开付款码页；第二跳需 `FLAG_ACTIVITY_MULTIPLE_TASK` 新开 WebView，否则会被投递到当前实例而不跳转。
-- App 逻辑：距上次启动 ≤20 分钟（`SESSION_SAFE_MS`）直接进付款码页；否则首页 → 等 1.5s（`LOGIN_WAIT_MS`）→ 付款码页。实测服务端会话空闲 20 分钟仍有效、30 分钟已过期，故取 20 分钟阈值、留 10 分钟余量；两个常量在 `MainActivity.java`。
+- App 逻辑：距上次**首页刷新** ≤20 分钟（`SESSION_SAFE_MS`）直接进付款码页；否则首页 → 等 3s（`LOGIN_WAIT_MS`，覆盖钉钉冷启动约 1s）→ 付款码页。实测服务端会话空闲 20 分钟仍有效、30 分钟已过期，故取 20 分钟阈值、留 10 分钟余量；快路径不续期，保证最多 20 分钟必刷新一次。两个常量在 `MainActivity.java`。
 - 链接格式：`dingtalk://dingtalkclient/page/link?url=<页面URL>&pc_slide=false`。
 - 实测：钉钉进程被强停时，链接也能拉起（冷启动约 1 秒）。
 

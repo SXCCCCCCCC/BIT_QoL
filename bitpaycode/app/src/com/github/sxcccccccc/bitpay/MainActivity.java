@@ -16,9 +16,9 @@ import java.net.URLEncoder;
  *
  * 平台只认钉钉 WebView，且登录态会过期：直接打开付款码页在会话过期后会 404（资源受限）。
  * 可靠路径是先打开平台首页获取登录态，再打开付款码页。
- * 为了不在每次启动都等首页，用上次启动时间做判断：
- *  - 20 分钟内再次启动：会话仍然有效（服务端 30 分钟空闲过期），直接进付款码页（快路径）
- *  - 否则：首页 → 等 1.5s → 付款码页
+ * 为了不在每次启动都等首页，用「上次首页刷新时间」做判断：
+ *  - 20 分钟内：会话仍然有效（服务端 30 分钟空闲过期），直接进付款码页（快路径）
+ *  - 否则：首页 → 等 3s（覆盖钉钉冷启动）→ 付款码页
  */
 public class MainActivity extends Activity {
 
@@ -34,8 +34,8 @@ public class MainActivity extends Activity {
     /** 服务端会话空闲超时实测为 30 分钟（20 分钟仍有效、30 分钟已过期），取 20 分钟阈值留 10 分钟余量 */
     private static final long SESSION_SAFE_MS = 20 * 60 * 1000L;
 
-    /** 首页到付款码页之间等待登录态建立 */
-    private static final long LOGIN_WAIT_MS = 1500;
+    /** 首页到付款码页之间等待登录态建立；钉钉冷启动约 1s，留足 3s */
+    private static final long LOGIN_WAIT_MS = 3000;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -45,14 +45,15 @@ public class MainActivity extends Activity {
 
         long now = System.currentTimeMillis();
         SharedPreferences sp = getSharedPreferences("state", MODE_PRIVATE);
-        long last = sp.getLong("last_open", 0L);
-        boolean sessionLikelyValid = last > 0 && (now - last) < SESSION_SAFE_MS;
-        sp.edit().putLong("last_open", now).apply();
+        long lastRefresh = sp.getLong("last_refresh", 0L);
+        boolean sessionLikelyValid = lastRefresh > 0 && (now - lastRefresh) < SESSION_SAFE_MS;
 
         if (sessionLikelyValid) {
             openUrl(PAY_PAGE, false);
             finish();
         } else {
+            // 只在真正刷新登录态时记录时间；快路径不续期，保证最多 20 分钟必有一次首页刷新
+            sp.edit().putLong("last_refresh", now).apply();
             openUrl(HOME_PAGE, false);
             handler.postDelayed(() -> {
                 openUrl(PAY_PAGE, true);
